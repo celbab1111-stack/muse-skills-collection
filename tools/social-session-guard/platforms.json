@@ -1,0 +1,515 @@
+{
+  "note": "Adapter per platform: config saja, bukan kode khusus. Tanda login/logout/challenge dipakai agen browser saat cek read-only; penjaga VM tidak login sendiri.",
+  "platforms": {
+    "discord": {
+      "challenge_signs": [
+        "captcha",
+        "verify",
+        "account disabled",
+        "phone verification"
+      ],
+      "check_url": "https://discord.com/channels/@me",
+      "home_reason": "Alarm cloud cukup; VM hanya bila ada tugas terjadwal yang disetujui.",
+      "limit_signs": [
+        "rate limited",
+        "too many requests"
+      ],
+      "login_signs": [
+        "daftar server/chat tampil",
+        "username sendiri terlihat"
+      ],
+      "logout_signs": [
+        "form email/password",
+        "layar login QR"
+      ],
+      "recommended_home": "cloud",
+      "site": "Discord",
+      "stop_rule": "challenge/limit = STOP TOTAL. Jangan kirim pesan atas nama user tanpa persetujuan.",
+      "timeouts_sec": {
+        "page_load": 45,
+        "element": 20,
+        "action": 15,
+        "verify": 20,
+        "task_deadline": 900
+      },
+      "retry": {
+        "max_retries": 2,
+        "base_backoff_sec": 5,
+        "jitter_sec": 3,
+        "rule": "retry hanya langkah idempoten; aksi tak-terverifikasi cek keadaan dulu, jangan ulangi membabi buta"
+      },
+      "watchdog": {
+        "slow_sec": 90,
+        "stuck_sec": 240,
+        "ladder": [
+          "tunggu",
+          "sinyal lunak ke proses profil sendiri",
+          "tutup bersih profil sendiri",
+          "buka ulang",
+          "restore snapshot bila korup",
+          "berhenti dan lapor"
+        ]
+      },
+      "circuit_breaker": {
+        "fail_threshold": 3,
+        "cooldown_sec": 900,
+        "challenge_cooldown_sec": 86400,
+        "half_open_trials": 1
+      },
+      "kick_signs": [
+        "session expired",
+        "verify",
+        "account disabled",
+        "login from new location"
+      ],
+      "single_process_rule": "Satu proses browser per profil; proses kedua ditolak sebelum membuka platform. Satu akun tidak dibuka bersamaan di VM+cloud+perangkat oleh alat."
+    },
+    "facebook": {
+      "challenge_signs": [
+        "checkpoint",
+        "confirm your identity",
+        "account locked",
+        "security check"
+      ],
+      "check_url": "https://www.facebook.com/",
+      "home_reason": "Checkpoint sering; profil VM khusus + snapshot mengurangi login ulang.",
+      "limit_signs": [
+        "temporarily blocked",
+        "action blocked",
+        "rate limit"
+      ],
+      "login_signs": [
+        "feed tampil",
+        "nama profil sendiri terlihat"
+      ],
+      "logout_signs": [
+        "form email/password",
+        "tombol Log In sebagai keadaan utama"
+      ],
+      "recommended_home": "vm",
+      "site": "Facebook",
+      "stop_rule": "checkpoint/limit = STOP TOTAL, bukan retry. Hanya user yang bisa melewati checkpoint.",
+      "timeouts_sec": {
+        "page_load": 45,
+        "element": 20,
+        "action": 15,
+        "verify": 20,
+        "task_deadline": 900
+      },
+      "retry": {
+        "max_retries": 2,
+        "base_backoff_sec": 5,
+        "jitter_sec": 3,
+        "rule": "retry hanya langkah idempoten; aksi tak-terverifikasi cek keadaan dulu, jangan ulangi membabi buta"
+      },
+      "watchdog": {
+        "slow_sec": 90,
+        "stuck_sec": 240,
+        "ladder": [
+          "tunggu",
+          "sinyal lunak ke proses profil sendiri",
+          "tutup bersih profil sendiri",
+          "buka ulang",
+          "restore snapshot bila korup",
+          "berhenti dan lapor"
+        ]
+      },
+      "circuit_breaker": {
+        "fail_threshold": 3,
+        "cooldown_sec": 900,
+        "challenge_cooldown_sec": 86400,
+        "half_open_trials": 1
+      },
+      "kick_signs": [
+        "session expired",
+        "checkpoint",
+        "login from new location",
+        "account locked"
+      ],
+      "single_process_rule": "Satu proses browser per profil; proses kedua ditolak sebelum membuka platform. Satu akun tidak dibuka bersamaan di VM+cloud+perangkat oleh alat."
+    },
+    "instagram": {
+      "challenge_signs": [
+        "challenge",
+        "suspicious login attempt",
+        "verify it's you",
+        "checkpoint",
+        "confirm it's you"
+      ],
+      "check_url": "https://www.instagram.com/",
+      "home_reason": "Akun terjadwal/quest butuh snapshot+restore; VM profil khusus.",
+      "limit_signs": [
+        "action blocked",
+        "try again later",
+        "rate limit",
+        "temporarily blocked"
+      ],
+      "login_signs": [
+        "feed tampil",
+        "ikon profil akun sendiri terlihat",
+        "username akun terlihat di menu profil"
+      ],
+      "logout_signs": [
+        "form username/password",
+        "tombol Log in sebagai keadaan utama"
+      ],
+      "recommended_home": "vm",
+      "site": "Instagram",
+      "stop_rule": "challenge/limit = STOP TOTAL, bukan retry. Berhenti, catat, lapor user.",
+      "timeouts_sec": {
+        "page_load": 45,
+        "element": 20,
+        "action": 15,
+        "verify": 20,
+        "task_deadline": 900
+      },
+      "retry": {
+        "max_retries": 2,
+        "base_backoff_sec": 5,
+        "jitter_sec": 3,
+        "rule": "retry hanya langkah idempoten; aksi tak-terverifikasi cek keadaan dulu, jangan ulangi membabi buta"
+      },
+      "watchdog": {
+        "slow_sec": 90,
+        "stuck_sec": 240,
+        "ladder": [
+          "tunggu",
+          "sinyal lunak ke proses profil sendiri",
+          "tutup bersih profil sendiri",
+          "buka ulang",
+          "restore snapshot bila korup",
+          "berhenti dan lapor"
+        ]
+      },
+      "circuit_breaker": {
+        "fail_threshold": 3,
+        "cooldown_sec": 900,
+        "challenge_cooldown_sec": 86400,
+        "half_open_trials": 1
+      },
+      "kick_signs": [
+        "logged out suddenly",
+        "session expired",
+        "login from new location",
+        "suspicious login"
+      ],
+      "single_process_rule": "Satu proses browser per profil; proses kedua ditolak sebelum membuka platform. Satu akun tidak dibuka bersamaan di VM+cloud+perangkat oleh alat."
+    },
+    "telegram": {
+      "challenge_signs": [
+        "too many attempts",
+        "flood wait"
+      ],
+      "check_url": "https://web.telegram.org/a/",
+      "home_reason": "Sudah terbukti: profil VM + snapshot. Penjaga Telegram lama tetap dipakai, kerangka ini untuk akun baru.",
+      "limit_signs": [
+        "flood",
+        "too many requests"
+      ],
+      "login_signs": [
+        "daftar chat tampil",
+        "nama akun terlihat",
+        "tidak ada layar QR"
+      ],
+      "logout_signs": [
+        "Log in to Telegram by QR Code",
+        "layar QR",
+        "form nomor telepon"
+      ],
+      "recommended_home": "vm",
+      "site": "Telegram Web",
+      "stop_rule": "QR sesudah restore gagal = berhenti, user login QR. Dilarang ping-pong reconnect.",
+      "timeouts_sec": {
+        "page_load": 40,
+        "element": 15,
+        "action": 10,
+        "verify": 15,
+        "task_deadline": 900
+      },
+      "retry": {
+        "max_retries": 2,
+        "base_backoff_sec": 5,
+        "jitter_sec": 3,
+        "rule": "retry hanya langkah idempoten; aksi tak-terverifikasi cek keadaan dulu, jangan ulangi membabi buta"
+      },
+      "watchdog": {
+        "slow_sec": 60,
+        "stuck_sec": 180,
+        "ladder": [
+          "tunggu",
+          "sinyal lunak ke proses profil sendiri",
+          "tutup bersih profil sendiri",
+          "buka ulang",
+          "restore snapshot bila korup",
+          "berhenti dan lapor"
+        ]
+      },
+      "circuit_breaker": {
+        "fail_threshold": 3,
+        "cooldown_sec": 900,
+        "challenge_cooldown_sec": 86400,
+        "half_open_trials": 1
+      },
+      "kick_signs": [
+        "playing somewhere else",
+        "session terminated",
+        "login qr",
+        "too many attempts"
+      ],
+      "single_process_rule": "Satu proses browser per profil; proses kedua ditolak sebelum membuka platform. Satu akun tidak dibuka bersamaan di VM+cloud+perangkat oleh alat."
+    },
+    "threads": {
+      "challenge_signs": [
+        "challenge",
+        "verify",
+        "checkpoint"
+      ],
+      "check_url": "https://www.threads.net/",
+      "home_reason": "Ikut rumah Instagram (VM) karena akunnya terikat.",
+      "limit_signs": [
+        "action blocked",
+        "try again later"
+      ],
+      "login_signs": [
+        "feed tampil",
+        "username sendiri terlihat"
+      ],
+      "logout_signs": [
+        "tombol Log in",
+        "continue with Instagram sebagai keadaan utama"
+      ],
+      "recommended_home": "vm",
+      "site": "Threads",
+      "stop_rule": "challenge/limit = STOP TOTAL. Ingat Threads terikat akun Instagram; jangan pisahkan nasibnya dari Instagram.",
+      "timeouts_sec": {
+        "page_load": 45,
+        "element": 20,
+        "action": 15,
+        "verify": 20,
+        "task_deadline": 900
+      },
+      "retry": {
+        "max_retries": 2,
+        "base_backoff_sec": 5,
+        "jitter_sec": 3,
+        "rule": "retry hanya langkah idempoten; aksi tak-terverifikasi cek keadaan dulu, jangan ulangi membabi buta"
+      },
+      "watchdog": {
+        "slow_sec": 90,
+        "stuck_sec": 240,
+        "ladder": [
+          "tunggu",
+          "sinyal lunak ke proses profil sendiri",
+          "tutup bersih profil sendiri",
+          "buka ulang",
+          "restore snapshot bila korup",
+          "berhenti dan lapor"
+        ]
+      },
+      "circuit_breaker": {
+        "fail_threshold": 3,
+        "cooldown_sec": 900,
+        "challenge_cooldown_sec": 86400,
+        "half_open_trials": 1
+      },
+      "kick_signs": [
+        "session expired",
+        "challenge",
+        "login from new location"
+      ],
+      "single_process_rule": "Satu proses browser per profil; proses kedua ditolak sebelum membuka platform. Satu akun tidak dibuka bersamaan di VM+cloud+perangkat oleh alat."
+    },
+    "tiktok": {
+      "challenge_signs": [
+        "verify it's really you",
+        "captcha",
+        "security check",
+        "unusual activity"
+      ],
+      "check_url": "https://www.tiktok.com/",
+      "home_reason": "Rentan soft-block; sesi yang sudah masuk harus bisa di-snapshot di VM.",
+      "limit_signs": [
+        "too many requests",
+        "try again later",
+        "account suspended",
+        "banned"
+      ],
+      "login_signs": [
+        "feed For You dengan akun masuk",
+        "foto profil/username sendiri terlihat"
+      ],
+      "logout_signs": [
+        "tombol Log in sebagai keadaan utama",
+        "dialog login"
+      ],
+      "recommended_home": "vm",
+      "site": "TikTok",
+      "stop_rule": "challenge/limit/soft-block = STOP TOTAL. Login Google yang tidak merespons = soft-block, user klik sendiri.",
+      "timeouts_sec": {
+        "page_load": 60,
+        "element": 25,
+        "action": 15,
+        "verify": 20,
+        "task_deadline": 900
+      },
+      "retry": {
+        "max_retries": 2,
+        "base_backoff_sec": 5,
+        "jitter_sec": 3,
+        "rule": "retry hanya langkah idempoten; aksi tak-terverifikasi cek keadaan dulu, jangan ulangi membabi buta"
+      },
+      "watchdog": {
+        "slow_sec": 120,
+        "stuck_sec": 300,
+        "ladder": [
+          "tunggu",
+          "sinyal lunak ke proses profil sendiri",
+          "tutup bersih profil sendiri",
+          "buka ulang",
+          "restore snapshot bila korup",
+          "berhenti dan lapor"
+        ]
+      },
+      "circuit_breaker": {
+        "fail_threshold": 3,
+        "cooldown_sec": 900,
+        "challenge_cooldown_sec": 86400,
+        "half_open_trials": 1
+      },
+      "kick_signs": [
+        "session expired",
+        "login from new device",
+        "account suspended",
+        "unusual activity"
+      ],
+      "single_process_rule": "Satu proses browser per profil; proses kedua ditolak sebelum membuka platform. Satu akun tidak dibuka bersamaan di VM+cloud+perangkat oleh alat."
+    },
+    "x": {
+      "challenge_signs": [
+        "arkose",
+        "captcha",
+        "verify your identity",
+        "account locked",
+        "suspended"
+      ],
+      "check_url": "https://x.com/home",
+      "home_reason": "Sudah ada penjaga X cloud; VM hanya bila rute HP/proxy diaktifkan user.",
+      "limit_signs": [
+        "403",
+        "access denied",
+        "rate limit"
+      ],
+      "login_signs": [
+        "timeline tampil",
+        "username sendiri terlihat"
+      ],
+      "logout_signs": [
+        "halaman login X",
+        "tombol Log in/Sign in sebagai keadaan utama"
+      ],
+      "recommended_home": "cloud",
+      "site": "X",
+      "stop_rule": "403 BUKAN logout: catat blocked, jangan login ulang. Challenge/limit = STOP TOTAL.",
+      "timeouts_sec": {
+        "page_load": 40,
+        "element": 15,
+        "action": 10,
+        "verify": 15,
+        "task_deadline": 600
+      },
+      "retry": {
+        "max_retries": 2,
+        "base_backoff_sec": 5,
+        "jitter_sec": 3,
+        "rule": "retry hanya langkah idempoten; aksi tak-terverifikasi cek keadaan dulu, jangan ulangi membabi buta"
+      },
+      "watchdog": {
+        "slow_sec": 60,
+        "stuck_sec": 180,
+        "ladder": [
+          "tunggu",
+          "sinyal lunak ke proses profil sendiri",
+          "tutup bersih profil sendiri",
+          "buka ulang",
+          "restore snapshot bila korup",
+          "berhenti dan lapor"
+        ]
+      },
+      "circuit_breaker": {
+        "fail_threshold": 3,
+        "cooldown_sec": 900,
+        "challenge_cooldown_sec": 86400,
+        "half_open_trials": 1
+      },
+      "kick_signs": [
+        "session expired",
+        "account locked",
+        "suspended",
+        "login from new location"
+      ],
+      "single_process_rule": "Satu proses browser per profil; proses kedua ditolak sebelum membuka platform. Satu akun tidak dibuka bersamaan di VM+cloud+perangkat oleh alat."
+    },
+    "youtube": {
+      "challenge_signs": [
+        "verify it's you",
+        "unusual activity",
+        "confirm your identity"
+      ],
+      "check_url": "https://www.youtube.com/",
+      "home_reason": "Login Google awet; alarm cloud cukup kecuali nanti upload terjadwal.",
+      "limit_signs": [
+        "quota",
+        "too many requests"
+      ],
+      "login_signs": [
+        "avatar channel sendiri terlihat",
+        "menu channel tampil"
+      ],
+      "logout_signs": [
+        "tombol Sign in sebagai keadaan utama"
+      ],
+      "recommended_home": "cloud",
+      "site": "YouTube",
+      "stop_rule": "challenge = STOP, user verifikasi. Upload/komentar butuh persetujuan user.",
+      "timeouts_sec": {
+        "page_load": 45,
+        "element": 20,
+        "action": 15,
+        "verify": 20,
+        "task_deadline": 1200
+      },
+      "retry": {
+        "max_retries": 2,
+        "base_backoff_sec": 5,
+        "jitter_sec": 3,
+        "rule": "retry hanya langkah idempoten; aksi tak-terverifikasi cek keadaan dulu, jangan ulangi membabi buta"
+      },
+      "watchdog": {
+        "slow_sec": 120,
+        "stuck_sec": 300,
+        "ladder": [
+          "tunggu",
+          "sinyal lunak ke proses profil sendiri",
+          "tutup bersih profil sendiri",
+          "buka ulang",
+          "restore snapshot bila korup",
+          "berhenti dan lapor"
+        ]
+      },
+      "circuit_breaker": {
+        "fail_threshold": 3,
+        "cooldown_sec": 900,
+        "challenge_cooldown_sec": 86400,
+        "half_open_trials": 1
+      },
+      "kick_signs": [
+        "session expired",
+        "verify it's you",
+        "sign in again"
+      ],
+      "single_process_rule": "Satu proses browser per profil; proses kedua ditolak sebelum membuka platform. Satu akun tidak dibuka bersamaan di VM+cloud+perangkat oleh alat."
+    }
+  },
+  "version": "2.0",
+  "v2_note": "Anti-macet, anti-timeout, anti-hilang, anti-tendang. Challenge/limit/session-expired dari server = stop+lapor, bukan retry."
+}

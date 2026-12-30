@@ -1,0 +1,59 @@
+{
+  "url_requested": "https://alasdelvenda.com/",
+  "ts": "2026-12-18 15:01:09",
+  "status": 200,
+  "url_final": "https://alasdelvenda.com/account/?next=%2F",
+  "title": "Legión de Élite · Acceso y registro",
+  "body_text": "Español\nEDAD\nLegión de Élite · Servidor 1\nIniciar sesión\nRegistrarse\nCorreo registrado\nContraseña\nIniciar sesión y jugar\nJuega con responsabilidad\n\nEvita las copias no autorizadas y protege tus datos.\nJuega con moderación y reserva tiempo para descansar.",
+  "links": [
+    {
+      "text": "Entrar al juego",
+      "href": "https://alasdelvenda.com/"
+    }
+  ],
+  "buttons": [
+    "",
+    "English",
+    "Español",
+    "Tiếng Việt",
+    "Filipino",
+    "Indonesia",
+    "Português",
+    "Español",
+    "Iniciar sesión",
+    "Registrarse",
+    "",
+    "",
+    "Iniciar sesión y jugar",
+    "Cambiar de cuenta"
+  ],
+  "inputs": [
+    {
+      "type": "text",
+      "name": "email",
+      "placeholder": "nombre@ejemplo.com"
+    },
+    {
+      "type": "text",
+      "name": "username",
+      "placeholder": "El usuario que registraste"
+    },
+    {
+      "type": "password",
+      "name": "password",
+      "placeholder": "6+ caracteres"
+    },
+    {
+      "type": "password",
+      "name": "",
+      "placeholder": "Repite la contraseña"
+    },
+    {
+      "type": "text",
+      "name": "",
+      "placeholder": "Introduce el código de invitación"
+    }
+  ],
+  "iframes": [],
+  "screenshot": "/home/hatch/workspace/tools/alasdelvenda/inspect.png"
+}

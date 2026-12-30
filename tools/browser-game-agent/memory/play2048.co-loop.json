@@ -1,0 +1,90 @@
+{
+  "url": "https://play2048.co",
+  "task": "Mainkan game ini.",
+  "backend": {
+    "backend": "gemini-vision",
+    "model": "gemini-3.1-flash-lite",
+    "fallback_models": [
+      "gemini-2.5-flash-lite",
+      "gemini-flash-lite-latest",
+      "gemini-2.5-flash"
+    ]
+  },
+  "duration_s": 439.7,
+  "title": "2048 \u2022 Play the Free Online Game",
+  "steps": [
+    {
+      "action": {
+        "action": "click",
+        "x": 868,
+        "y": 68,
+        "reason": "Menutup pop-up tutorial agar game 2048 dapat dimainkan.",
+        "refined": true
+      },
+      "shot": "/tmp/loop-0-grid.png"
+    },
+    {
+      "action": {
+        "action": "click",
+        "x": 485,
+        "y": 500,
+        "reason": "Pop-up 'New Game' muncul, saya perlu mengklik tombol 'Start New Game' untuk memulai permainan.",
+        "refined": true
+      },
+      "shot": "/tmp/loop-1-grid.png"
+    },
+    {
+      "action": {
+        "action": "click",
+        "x": 491,
+        "y": 500,
+        "reason": "Tombol 'Start New Game' berada di koordinat tersebut, saya perlu menekannya untuk memulai permainan.",
+        "refined": true
+      },
+      "shot": "/tmp/loop-2-grid.png"
+    },
+    {
+      "action": {
+        "action": "click",
+        "x": 422,
+        "y": 522,
+        "reason": "Tombol 'Start New Game' berada di koordinat tersebut untuk memulai permainan baru.",
+        "refined": true
+      },
+      "shot": "/tmp/loop-3-grid.png"
+    },
+    {
+      "action": {
+        "action": "key",
+        "key": "ArrowUp",
+        "reason": "Ada dua angka '2' di papan. Menekan panah atas akan menggabungkan kedua angka tersebut menjadi satu angka '4', sesuai dengan strategi dasar permainan 2048."
+      },
+      "shot": "/tmp/loop-4-grid.png"
+    },
+    {
+      "action": {
+        "action": "key",
+        "key": "ArrowLeft",
+        "reason": "Memindahkan ubin ke kiri untuk menggabungkan atau menyusun ulang angka di papan."
+      },
+      "shot": "/tmp/loop-5-grid.png"
+    },
+    {
+      "action": {
+        "action": "key",
+        "key": "ArrowDown",
+        "reason": "Memindahkan ubin ke bawah untuk menyatukan angka 2 yang ada di kolom kedua (baris 2) dan kolom keempat (baris 6) agar membentuk angka 4."
+      },
+      "shot": "/tmp/loop-6-grid.png"
+    },
+    {
+      "action": {
+        "action": "key",
+        "key": "ArrowRight",
+        "reason": "Menggeser ubin ke kanan untuk menggabungkan dua ubin angka 2 di kolom kanan bawah."
+      },
+      "shot": "/tmp/loop-7-grid.png"
+    }
+  ],
+  "replay": false
+}

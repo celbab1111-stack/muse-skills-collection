@@ -1,0 +1,233 @@
+{
+  "created": "2026-12-28",
+  "note": "Penjaga sesi cloud: alarm + playbook. File profil cloud tidak bisa diakses dari VM; tidak ada snapshot/restore sesi cloud.",
+  "sessions": [
+    {
+      "alert_after_consecutive_bad": 2,
+      "check_interval_hours": 6,
+      "cloud_profile": "Default",
+      "cloud_profile_id": null,
+      "expected_account": "@SIGMA393",
+      "fallback_url": "https://web.telegram.org/k/",
+      "id": "telegram-default-cloud",
+      "logged_in_since": "2026-12-26",
+      "login_signs": [
+        "daftar chat tampil",
+        "nama akun Bronds/@SIGMA393 terlihat",
+        "tidak ada layar QR"
+      ],
+      "logout_signs": [
+        "Log in to Telegram by QR Code",
+        "layar QR",
+        "form nomor telepon"
+      ],
+      "mode": "active",
+      "recovery_playbook": [
+        "reload sekali",
+        "cek varian /k/ sekali",
+        "tunggu 60 detik",
+        "berhenti dan alert user untuk login QR"
+      ],
+      "site": "Telegram Web",
+      "url": "https://web.telegram.org/a/"
+    },
+    {
+      "alert_after_consecutive_bad": 2,
+      "blocked_signs": [
+        "403",
+        "Access denied",
+        "halaman blokir Cloudflare/bot"
+      ],
+      "check_interval_hours": 6,
+      "cloud_profile": "Default",
+      "cloud_profile_id": null,
+      "expected_account": "@celbab1111",
+      "fallback_url": null,
+      "id": "x-default-cloud",
+      "logged_in_since": null,
+      "login_signs": [
+        "timeline tampil",
+        "akun @celbab1111 terlihat"
+      ],
+      "logout_signs": [
+        "halaman login X",
+        "tombol Log in/Sign in sebagai keadaan utama"
+      ],
+      "mode": "active",
+      "note": "403 BUKAN logout. Keadaan blocked dicatat terpisah dan tidak memicu alert login ulang.",
+      "recovery_playbook": [
+        "reload sekali",
+        "tunggu",
+        "berhenti dan catat; jangan login ulang karena 403"
+      ],
+      "site": "X",
+      "url": "https://x.com/home"
+    },
+    {
+      "alert_after_consecutive_bad": null,
+      "check_interval_hours": null,
+      "cloud_profile": "Telegram Akun 2",
+      "cloud_profile_id": "pbc73ad747472",
+      "expected_account": null,
+      "fallback_url": "https://web.telegram.org/k/",
+      "id": "telegram-akun2-cloud",
+      "logged_in_since": null,
+      "login_signs": [
+        "daftar chat tampil"
+      ],
+      "logout_signs": [
+        "layar QR (normal, profil memang kosong)"
+      ],
+      "mode": "silent-empty",
+      "note": "Profil kosong, mode diam. Jangan login akun kedua di sini juga; rumah akun kedua adalah profil VM. QR di profil ini bukan kerusakan dan tidak pernah alert.",
+      "recovery_playbook": [],
+      "site": "Telegram Web",
+      "url": "https://web.telegram.org/a/"
+    },
+    {
+      "id": "instagram-rettyi546-cloud",
+      "site": "Instagram",
+      "url": "https://www.instagram.com/",
+      "fallback_url": null,
+      "cloud_profile": "Rencana Instagram @rettyi546 (belum dibuat)",
+      "cloud_profile_id": null,
+      "expected_account": "@rettyi546",
+      "logged_in_since": null,
+      "mode": "planned-silent",
+      "check_interval_hours": null,
+      "alert_after_consecutive_bad": null,
+      "login_signs": [
+        "feed tampil",
+        "akun @rettyi546 terlihat"
+      ],
+      "logout_signs": [
+        "halaman login Instagram",
+        "challenge/verifikasi akun"
+      ],
+      "recovery_playbook": [],
+      "recommended_home": "VM profil khusus bila tugas terjadwal; cloud hanya alarm bila pemakaian sesekali",
+      "note": "RENCANA SAJA: login tersimpan ada dan sesi cloud pernah aktif 18 Des 2026, keadaan sekarang belum dicek. Tidak ikut cek berkala dan tidak pernah alert sampai user mengaktifkan."
+    },
+    {
+      "id": "tiktok-cloud",
+      "site": "TikTok",
+      "url": "https://www.tiktok.com/",
+      "fallback_url": null,
+      "cloud_profile": "Rencana TikTok (belum dibuat)",
+      "cloud_profile_id": null,
+      "expected_account": null,
+      "logged_in_since": null,
+      "mode": "planned-silent",
+      "check_interval_hours": null,
+      "alert_after_consecutive_bad": null,
+      "login_signs": [
+        "feed tampil",
+        "username akun terlihat dan terverifikasi milik user"
+      ],
+      "logout_signs": [
+        "halaman login TikTok",
+        "soft-block/challenge login"
+      ],
+      "recovery_playbook": [],
+      "recommended_home": "VM profil khusus bila tugas terjadwal; cloud hanya alarm bila pemakaian sesekali",
+      "note": "RENCANA SAJA: login Google pernah soft-block 26 Des 2026, username belum diketahui. Tidak ikut cek berkala dan tidak pernah alert sampai user mengaktifkan."
+    },
+    {
+      "id": "youtube-muhamadshobirin-cloud",
+      "site": "YouTube",
+      "url": "https://www.youtube.com/",
+      "fallback_url": null,
+      "cloud_profile": "Rencana YouTube @MuhamadShobirin-gi6zv (belum dibuat)",
+      "cloud_profile_id": null,
+      "expected_account": "@MuhamadShobirin-gi6zv",
+      "logged_in_since": null,
+      "mode": "planned-silent",
+      "check_interval_hours": null,
+      "alert_after_consecutive_bad": null,
+      "login_signs": [
+        "beranda tampil",
+        "channel @MuhamadShobirin-gi6zv terlihat"
+      ],
+      "logout_signs": [
+        "tombol Sign in sebagai keadaan utama",
+        "halaman login Google"
+      ],
+      "recovery_playbook": [],
+      "recommended_home": "Cloud cukup untuk alarm dan tugas web sesekali; VM bila butuh snapshot/terjadwal ketat",
+      "note": "RENCANA SAJA: belum dicek, tidak ikut cek berkala dan tidak pernah alert sampai user mengaktifkan."
+    },
+    {
+      "id": "facebook-cloud",
+      "site": "Facebook",
+      "url": "https://www.facebook.com/",
+      "fallback_url": null,
+      "cloud_profile": "Rencana Facebook (belum dibuat)",
+      "cloud_profile_id": null,
+      "expected_account": null,
+      "logged_in_since": null,
+      "mode": "planned-silent",
+      "check_interval_hours": null,
+      "alert_after_consecutive_bad": null,
+      "login_signs": [
+        "feed tampil",
+        "nama akun terverifikasi milik user"
+      ],
+      "logout_signs": [
+        "halaman login Facebook",
+        "checkpoint/challenge akun"
+      ],
+      "recovery_playbook": [],
+      "recommended_home": "VM profil khusus bila tugas terjadwal; cloud hanya alarm bila pemakaian sesekali",
+      "note": "RENCANA SAJA: belum ada login tersimpan. Tidak ikut cek berkala dan tidak pernah alert sampai user mengaktifkan."
+    },
+    {
+      "id": "threads-cloud",
+      "site": "Threads",
+      "url": "https://www.threads.net/",
+      "fallback_url": null,
+      "cloud_profile": "Rencana Threads (belum dibuat)",
+      "cloud_profile_id": null,
+      "expected_account": null,
+      "logged_in_since": null,
+      "mode": "planned-silent",
+      "check_interval_hours": null,
+      "alert_after_consecutive_bad": null,
+      "login_signs": [
+        "feed tampil",
+        "username akun terlihat dan terverifikasi milik user"
+      ],
+      "logout_signs": [
+        "halaman login Threads/Instagram",
+        "challenge/verifikasi akun"
+      ],
+      "recovery_playbook": [],
+      "recommended_home": "Ikuti rumah Instagram bila akun terhubung; VM profil khusus bila terjadwal, cloud hanya alarm bila sesekali",
+      "note": "RENCANA SAJA: username dan hubungan akun belum diverifikasi. Tidak ikut cek berkala dan tidak pernah alert sampai user mengaktifkan."
+    },
+    {
+      "id": "discord-cloud",
+      "site": "Discord",
+      "url": "https://discord.com/app",
+      "fallback_url": null,
+      "cloud_profile": "Rencana Discord (belum dibuat)",
+      "cloud_profile_id": null,
+      "expected_account": null,
+      "logged_in_since": null,
+      "mode": "planned-silent",
+      "check_interval_hours": null,
+      "alert_after_consecutive_bad": null,
+      "login_signs": [
+        "daftar server/chat tampil",
+        "username akun terlihat dan terverifikasi milik user"
+      ],
+      "logout_signs": [
+        "halaman login Discord",
+        "challenge/captcha login"
+      ],
+      "recovery_playbook": [],
+      "recommended_home": "Cloud cukup untuk alarm/tugas sesekali; VM profil khusus bila butuh snapshot atau tugas terjadwal",
+      "note": "RENCANA SAJA: username belum diverifikasi di registri ini. Tidak ikut cek berkala dan tidak pernah alert sampai user mengaktifkan."
+    }
+  ],
+  "version": 1
+}
