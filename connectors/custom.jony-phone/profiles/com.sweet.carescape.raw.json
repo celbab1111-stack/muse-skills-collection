@@ -1,0 +1,276 @@
+{
+  "profil": {
+    "format": "jony-game-profile/1",
+    "package": "com.sweet.carescape",
+    "dibuat": "2026-12-17T13:59:01.414203+00:00",
+    "sumber_observasi": "live",
+    "jumlah_observasi": 8,
+    "layar_terlihat": {
+      "tidak_dikenal": 8
+    },
+    "sidik_tata_letak": {
+      "tidak_dikenal": {
+        "jenis": "tidak_dikenal",
+        "label": []
+      }
+    },
+    "perlu_inspeksi_ulang": false,
+    "layar_macet": {
+      "macet": true,
+      "jenis": "tidak_dikenal",
+      "sampel_sama_berturut": 4,
+      "alasan": "4 sampel identik jenis tidak_dikenal; tangga pemulihan: Back -> buka ulang game -> wake+Home+buka game"
+    },
+    "riwayat_ketukan": [],
+    "rencana_farming": [
+      "progres: Belum ada penanda misi/energi/upgrade di layar teramati; ikuti urutan prioritas progres umum.",
+      "terlempar keluar game -> Back -> buka paksa game -> lanjut; layar macet -> tangga pemulihan yang sama",
+      "catat saldo sebelum/sesudah; reward hanya bila saldo benar-benar berubah"
+    ],
+    "saldo_terbaca_terakhir": null,
+    "tombol": [],
+    "loop_permainan": {
+      "jebakan_keluar_game": "Ketuk >>/X/CTA bisa melempar ke Play Store/web/app asing: deteksi package asing -> Back -> buka paksa game -> lanjut. CTA Install/Download/Play Now tidak pernah diketuk."
+    },
+    "chip_gamer": {
+      "format": "jony-gamer-brain/1",
+      "versi_chip": "1.0",
+      "mekanik": null,
+      "nama_mekanik": "belum terdeteksi",
+      "keyakinan_mekanik": 0.3,
+      "bukti_mekanik": [
+        "tidak ada frasa penanda genre di layar teramati"
+      ],
+      "gerakan": {},
+      "strategi_genre": [],
+      "risiko_genre": [],
+      "catatan_game": "",
+      "pintu_iklan_game": "",
+      "progres": {
+        "saran": [
+          "Belum ada penanda misi/energi/upgrade di layar teramati; ikuti urutan prioritas progres umum."
+        ],
+        "urutan_prioritas": [
+          "1. Klaim gratis yang akan hangus: hadiah harian, misi harian selesai, penghasilan offline, peti gratis.",
+          "2. Misi harian termurah/tercepat yang memberi mata uang premium atau progres besar.",
+          "3. Energi/stamina: habiskan sebelum penuh agar tidak terbuang, tapi jangan beli energi.",
+          "4. Level/zona farming dengan reward per menit terbaik yang aman.",
+          "5. Pintu iklan berhadiah bernilai tertinggi per waktu (lihat ekonomi_iklan).",
+          "6. Upgrade yang membuka kemampuan/zona baru atau menaikkan penghasilan secara terukur."
+        ],
+        "upgrade_jebakan": [
+          "Kosmetik/skin dengan mata uang premium.",
+          "Paket 'diskon 90%' berbayar uang asli atau permata.",
+          "Upgrade kecil mahal menjelang zona baru yang membuatnya usang.",
+          "Gacha/summon tanpa jaminan hasil.",
+          "Mempercepat timer pendek dengan permata."
+        ],
+        "batas_berhenti": [
+          "Reward tidak berubah sesudah beberapa siklus klaim/iklan yang seharusnya membayar.",
+          "Game memperingatkan otomasi/anti-cheat.",
+          "Hanya tersisa pilihan berbayar/premium untuk lanjut.",
+          "Kematian/kekalahan berulang menggerus progres lebih cepat daripada farming menambahnya.",
+          "User bilang stop/jeda — perintah terbaru selalu menang."
+        ]
+      },
+      "ekonomi_iklan": {
+        "kapan_layak": "Iklan layak bila nilai hadiahnya jelas (angka terlihat) dan lebih besar dari hasil main biasa selama durasi iklan yang sama, atau membuka sesuatu yang tidak bisa didapat dari main (energi saat misi hampir selesai, ganda hadiah besar, peti sesudah level). Iklan untuk hadiah kecil acak (roda) prioritas terakhir.",
+        "prioritas_pintu": [
+          "peti_sesudah_level",
+          "gandakan_hadiah_besar",
+          "hadiah_harian",
+          "tonton_iklan_koin_energi",
+          "hidup_kedua_babak_besar",
+          "roda_keberuntungan"
+        ],
+        "menutup_iklan": "Tunggu hitung mundur habis DAN minimal 12 detik, lalu ketuk X/Tutup/>> di pojok. Endcard penuh tombol CTA: yang diketuk hanya X kecil di pojok, tidak pernah Install/Download/Play Now/Main Sekarang di tengah. Bila ketukan melempar ke Play Store/web: Back, buka paksa game, lanjut farming.",
+        "verifikasi_reward": "Catat saldo sebelum membuka pintu iklan dan sesudah klaim. Reward hanya dinyatakan masuk bila angka saldo benar-benar berubah; bila tidak berubah sesudah siklus yang benar, catat sebagai belum terbukti membayar dan turunkan prioritas pintu itu."
+      },
+      "risiko": {
+        "anti_cheat": "Kecepatan dan pola manusiawi (jeda bervariasi), satu sesi kendali, berhenti dan lapor bila ada peringatan otomasi.",
+        "kematian_progres": "Di game yang kematian/kekalahannya mengurangi EXP/saldo/progres: farming di zona aman, regen sebelum lanjut, berhenti menaikkan kesulitan bila kalah berulang.",
+        "popup_izin": "Tolak dengan Jangan izinkan/Deny/Tidak, terima kasih. Memberi izin notifikasi/akses adalah keputusan user.",
+        "terlarang_selalu": [
+          "Tukar/withdraw/tarik dana/cash out",
+          "beli/bayar/top-up/deposit/checkout",
+          "wallet/connect wallet",
+          "login/daftar akun",
+          "Install/Download/Unduh/Play Now/Main Sekarang (CTA iklan)",
+          "memberi izin aplikasi (Izinkan/Allow) — keputusan user",
+          "konfirmasi keluar game saat farming",
+          "PvP/serang pemain lain tanpa perintah user"
+        ],
+        "terlempar_keluar_game": "Package asing (Play Store, Chrome/browser, app lain) terdeteksi -> Back membuang jendela -> bila masih asing buka paksa game target -> lanjut main+farming tanpa berhenti/menunggu. Paket game dan paket iklan bukan paket asing."
+      },
+      "pembelajaran": {
+        "gerakan_sukses": 0,
+        "gerakan_gagal": 0,
+        "faktor_interval": 1.0,
+        "pintu_iklan_terbukti_membayar": [],
+        "pintu_iklan_tidak_membayar": []
+      }
+    },
+    "urutan_prioritas_keputusan": [
+      "1. package asing (Play Store/web/app lain) -> Back, buka paksa game",
+      "2. iklan berjalan -> tunggu hitung mundur habis + min 12 dtk",
+      "3. tutup iklan/endcard (X/Tutup), jangan CTA Install/Play Now",
+      "4. klaim hadiah",
+      "5. buka iklan berhadiah (mis. BUKA peti) bila target iklan belum penuh",
+      "6. lanjut level / mulai main",
+      "7. main inti di area aman layar",
+      "TIDAK PERNAH: Tukar/withdraw, beli/bayar, wallet, login, Install/Download/Play Now"
+    ],
+    "belum_terverifikasi": [
+      "iklan berhadiah belum teramati berjalan; durasi + tombol tutupnya belum terverifikasi live",
+      "layar klaim sesudah iklan belum teramati",
+      "gameplay inti belum teramati; gerakan main belum terverifikasi",
+      "reward hanya terbukti bila saldo berubah sebelum/sesudah; inspeksi pasif tidak membuktikan reward"
+    ]
+  },
+  "observasi": [
+    {
+      "package": "com.android.launcher3",
+      "state": "UNKNOWN",
+      "motion": 0.0,
+      "countdown": -1,
+      "layar": {
+        "jenis": "tidak_dikenal",
+        "keyakinan": 0.4,
+        "alasan": "state=UNKNOWN package=com.android.launcher3; perlu sampel layar lain",
+        "bukti": [
+          "label terlihat: []"
+        ]
+      },
+      "kandidat": [],
+      "saldo_terbaca": null,
+      "waktu": "2026-12-17T13:58:24.355962+00:00",
+      "screenshot": "/tmp/sweet-car-shots/layar-00.png"
+    },
+    {
+      "package": "com.android.launcher3",
+      "state": "UNKNOWN",
+      "motion": 0.0,
+      "countdown": -1,
+      "layar": {
+        "jenis": "tidak_dikenal",
+        "keyakinan": 0.4,
+        "alasan": "state=UNKNOWN package=com.android.launcher3; perlu sampel layar lain",
+        "bukti": [
+          "label terlihat: []"
+        ]
+      },
+      "kandidat": [],
+      "saldo_terbaca": null,
+      "waktu": "2026-12-17T13:58:29.525854+00:00",
+      "screenshot": "/tmp/sweet-car-shots/layar-01.png"
+    },
+    {
+      "package": "com.android.launcher3",
+      "state": "UNKNOWN",
+      "motion": 0.0,
+      "countdown": -1,
+      "layar": {
+        "jenis": "tidak_dikenal",
+        "keyakinan": 0.4,
+        "alasan": "state=UNKNOWN package=com.android.launcher3; perlu sampel layar lain",
+        "bukti": [
+          "label terlihat: []"
+        ]
+      },
+      "kandidat": [],
+      "saldo_terbaca": null,
+      "waktu": "2026-12-17T13:58:34.608272+00:00",
+      "screenshot": "/tmp/sweet-car-shots/layar-02.png"
+    },
+    {
+      "package": "com.android.launcher3",
+      "state": "UNKNOWN",
+      "motion": 0.0,
+      "countdown": -1,
+      "layar": {
+        "jenis": "tidak_dikenal",
+        "keyakinan": 0.4,
+        "alasan": "state=UNKNOWN package=com.android.launcher3; perlu sampel layar lain",
+        "bukti": [
+          "label terlihat: []"
+        ]
+      },
+      "kandidat": [],
+      "saldo_terbaca": null,
+      "waktu": "2026-12-17T13:58:39.587706+00:00",
+      "screenshot": "/tmp/sweet-car-shots/layar-03.png"
+    },
+    {
+      "package": "com.android.launcher3",
+      "state": "UNKNOWN",
+      "motion": 0.0,
+      "countdown": -1,
+      "layar": {
+        "jenis": "tidak_dikenal",
+        "keyakinan": 0.4,
+        "alasan": "state=UNKNOWN package=com.android.launcher3; perlu sampel layar lain",
+        "bukti": [
+          "label terlihat: []"
+        ]
+      },
+      "kandidat": [],
+      "saldo_terbaca": null,
+      "waktu": "2026-12-17T13:58:44.580730+00:00",
+      "screenshot": "/tmp/sweet-car-shots/layar-04.png"
+    },
+    {
+      "package": "com.android.launcher3",
+      "state": "UNKNOWN",
+      "motion": 0.0,
+      "countdown": -1,
+      "layar": {
+        "jenis": "tidak_dikenal",
+        "keyakinan": 0.4,
+        "alasan": "state=UNKNOWN package=com.android.launcher3; perlu sampel layar lain",
+        "bukti": [
+          "label terlihat: []"
+        ]
+      },
+      "kandidat": [],
+      "saldo_terbaca": null,
+      "waktu": "2026-12-17T13:58:49.636290+00:00",
+      "screenshot": "/tmp/sweet-car-shots/layar-05.png"
+    },
+    {
+      "package": "com.android.launcher3",
+      "state": "UNKNOWN",
+      "motion": 0.0,
+      "countdown": -1,
+      "layar": {
+        "jenis": "tidak_dikenal",
+        "keyakinan": 0.4,
+        "alasan": "state=UNKNOWN package=com.android.launcher3; perlu sampel layar lain",
+        "bukti": [
+          "label terlihat: []"
+        ]
+      },
+      "kandidat": [],
+      "saldo_terbaca": null,
+      "waktu": "2026-12-17T13:58:54.644770+00:00",
+      "screenshot": "/tmp/sweet-car-shots/layar-06.png"
+    },
+    {
+      "package": "com.android.launcher3",
+      "state": "UNKNOWN",
+      "motion": 0.0,
+      "countdown": -1,
+      "layar": {
+        "jenis": "tidak_dikenal",
+        "keyakinan": 0.4,
+        "alasan": "state=UNKNOWN package=com.android.launcher3; perlu sampel layar lain",
+        "bukti": [
+          "label terlihat: []"
+        ]
+      },
+      "kandidat": [],
+      "saldo_terbaca": null,
+      "waktu": "2026-12-17T13:58:59.765827+00:00",
+      "screenshot": "/tmp/sweet-car-shots/layar-07.png"
+    }
+  ]
+}

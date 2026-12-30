@@ -1,0 +1,5 @@
+id: "custom.firecrawl"
+title: "Firecrawl"
+description: "Scrape web pages to markdown and read remaining Firecrawl credits through its registered API."
+include_in_prompt: true
+require_auth: true
