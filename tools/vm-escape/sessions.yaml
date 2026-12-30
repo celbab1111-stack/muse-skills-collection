@@ -1,0 +1,58 @@
+# sessions.yaml — daftar sesi "sekali login, jalan otomatis terus"
+# Satu login disimpan di tempat yang tahan ganti VM (home ~, profil cloud 1,
+# Secure Vault). Bukan di /usr atau /tmp.
+#
+# Aturan keeper:
+# - Cek tiap hari (cron vm-escape-session-keeper, 06:00 WIB).
+# - Perbaiki otomatis HANYA yang aman tanpa password/OTP/QR.
+# - Bila sesi mati dan butuh login manusia, laporkan 1 langkah login SEKALI,
+#   jangan minta login ulang tiap hari.
+
+sessions:
+  - name: gemini_api
+    kind: api_key
+    stored_in: Secure Vault (custom.gemini) — wrapper ambil surrogate segar tiap panggil
+    relogin_needed: tidak pernah (selama key aktif)
+    check: python3 ~/workspace/custom-connectors/custom.gemini/bin/gemini.py models
+  - name: claude_code
+    kind: cli
+    stored_in: ~/.npm-global/bin/claude + ~/.claude.json (home, tahan ganti VM)
+    relogin_needed: bila "Not logged in" — login Claude sekali via /login
+    check: claude --version
+    repair: bash ~/workspace/tools/reinstall-ai-clis.sh
+  - name: gemini_cli
+    kind: cli
+    stored_in: ~/.npm-global/bin/gemini + ~/.gemini/settings.json (oauth-personal)
+    relogin_needed: login Google sekali (OAuth) — belum dilakukan; pakai Gemini API lewat saya sebagai gantinya
+    check: gemini --version
+    repair: bash ~/workspace/tools/reinstall-ai-clis.sh
+  - name: n8n
+    kind: server
+    stored_in: ~/.n8n (owner + api-key.txt mode 600)
+    relogin_needed: tidak — watchdog nyalakan lagi bila mati
+    check: curl http://localhost:5678/healthz
+  - name: capsgame_sigmax393
+    kind: web_cookie
+    stored_in: profil default cloud 1 — cookie capsgame.tg
+    relogin_needed: tidak, selama cookie hidup (run #388 selesai tanpa login ulang)
+    check: run per jam capsgame-hourly
+  - name: age_of_shards
+    kind: web_session
+    stored_in: sesi cloud (browser)
+    relogin_needed: tidak, selama sesi live tidak diganggu sesi kedua
+    check: laporan farming 24 jam
+  - name: telegram_web
+    kind: web_session
+    stored_in: profil persisten VM ~/workspace/telegram-persistent-profile/ (IndexedDB tt-data) — LOGIN 11 Des 2026 13:57 WIB via nomor HP, terverifikasi buka ulang tanpa QR
+    relogin_needed: tidak, selama profil tidak dihapus/logout dan hanya satu sesi
+    workaround: SATU sesi saja lewat profil persisten; JANGAN buka Telegram Web di cloud/perangkat bersamaan; guard telegram_guard.py check-and-repair sebelum+sesudah tugas dan tiap jam via cron telegram-guard-hourly; backup sesi di backups/ untuk pulih tanpa login ulang
+  - name: x_celbab1111
+    kind: web_session
+    stored_in: HANYA browser perangkat
+    relogin_needed: ya bila sesi VM mati — baca via QuanticData, posting via perangkat
+    workaround: baca via QuanticData (IP residensial), posting via perangkat
+  - name: ai_free_router
+    kind: ai_router
+    stored_in: ~/workspace/tools/ai-free-router/ (katalog aifree.dev dicek 11 Des 2026; Gemini aktif via Secure Vault custom.gemini)
+    relogin_needed: tidak untuk Gemini; provider pending (Scaleway/Groq/NVIDIA NIM/Cloudflare) butuh daftar sekali + persetujuan user, key via Secure Vault
+    check: python3 ~/workspace/tools/ai-free-router/router.py status

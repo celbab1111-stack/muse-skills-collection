@@ -1,0 +1,39 @@
+{
+  "time": "2026-12-30 12:40:30 WIB",
+  "mode": "repair",
+  "checks": {
+    "clis": {
+      "claude": {
+        "path": "/home/hatch/.npm-global/bin/claude",
+        "exists": true,
+        "version": "2.1.335 (Claude Code)",
+        "ok": true
+      },
+      "gemini": {
+        "path": "/home/hatch/.npm-global/bin/gemini",
+        "exists": true,
+        "version": "0.72.0",
+        "ok": true
+      }
+    },
+    "gemini_api": {
+      "ok": true,
+      "detail": "total: 50\nmodels/gemini-2.5-flash-preview-tts\nmodels/gemini-2.5-pro-preview-tts"
+    },
+    "n8n": {
+      "ok": true,
+      "healthz": 200
+    },
+    "vm_browser_proxy": {
+      "ok": true,
+      "detail": "127.0.0.1:8888 terbuka"
+    },
+    "web_sessions": {
+      "capsgame_sigmax393": "HIDUP (run #388 selesai 11 Des 12:52 WIB, saldo 7.768, tanpa login ulang) — cookie capsgame.tg di profil default cloud 1",
+      "age_of_shards": "HIDUP (farming 24 jam, Lv 15, 11 Des 12:49 WIB) — sesi cloud",
+      "telegram_web_cloud": "TIDAK BISA SEKALI-LOGIN — sesi hanya di browser perangkat, tampil QR tiap pagi. Jalur: browser perangkat.",
+      "x_celbab1111": "TIDAK BISA SEKALI-LOGIN di VM — sesi hanya di browser perangkat; baca via QuanticData.",
+      "note": "Bila salah satu sesi web mati, JANGAN login ulang tiap hari: login SEKALI via browser perangkat / login agent (Secure Vault), biarkan cookie tersimpan di cloud 1, lalu keeper jalan sendiri."
+    }
+  }
+}

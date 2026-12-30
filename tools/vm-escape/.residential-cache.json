@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-17 15:19:56 WIB",
+  "vm_egress": {
+    "ip": "104.29.196.211",
+    "classification": "datacenter",
+    "evidence": [
+      "ISP/ASN 'Fastly, Inc.' / AS394192 Fastly, Inc. adalah hosting/CDN, bukan ISP rumahan.",
+      "IP berbeda antar layanan cek: egress VM berotasi lewat proxy/CDN, bukan satu IP rumahan tetap."
+    ],
+    "ip_api_query": "87.81.244.28",
+    "country": "United States",
+    "isp": "Fastly, Inc.",
+    "org": "",
+    "as": "AS394192 Fastly, Inc.",
+    "hosting_flag": false,
+    "proxy_flag": false,
+    "mobile_flag": false
+  },
+  "quanticdata": {
+    "mcp_registered": true,
+    "mcp_url": "https://api.quanticdata.io/mcp",
+    "reachable": true,
+    "tools": [],
+    "proxies_total": null,
+    "residential_ready": false,
+    "detail": "MCP initialize OK tapi tools/list gagal: RemoteDisconnected"
+  },
+  "residential_ready": false,
+  "vm_is_residential": false,
+  "_ts": 1797495602.2697542
+}
